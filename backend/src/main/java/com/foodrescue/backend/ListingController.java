@@ -22,6 +22,16 @@ public class ListingController {
     @PostMapping("/listings")
     public Listing add(@RequestBody Listing listing) {
         listing.id = null;
+        listing.claimedBy = null;
         return repository.save(listing);
+    }
+    @org.springframework.web.bind.annotation.PostMapping("/listings/{id}/claim")
+    public org.springframework.http.ResponseEntity<String> claim(
+            @org.springframework.web.bind.annotation.PathVariable Long id,
+            @org.springframework.web.bind.annotation.RequestParam String ngo) {
+        if (repository.claim(id, ngo) == 1) {
+            return org.springframework.http.ResponseEntity.ok("Claimed by " + ngo);
+        }
+        return org.springframework.http.ResponseEntity.status(409).body("Not available");
     }
 }

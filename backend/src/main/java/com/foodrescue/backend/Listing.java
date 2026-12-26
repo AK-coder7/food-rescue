@@ -12,5 +12,6 @@ public class Listing {
     public Long id;
     public String title;
     public int quantity;
-    public String expiresAt;
+    public String expiresAt; public String claimedBy;
 }
+
