@@ -1,10 +1,10 @@
 package com.foodrescue.backend;
 
+import jakarta.servlet.http.HttpSession;
+import java.time.LocalDateTime;
 import java.util.List;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class ListingController {
@@ -20,18 +20,21 @@ public class ListingController {
     }
 
     @PostMapping("/listings")
-    public Listing add(@RequestBody Listing listing) {
+    public ResponseEntity<?> add(@RequestBody Listing listing, HttpSession session) {
+        if (!"RESTAURANT".equals(session.getAttribute("role")))
+            return ResponseEntity.status(403).body("Log in as a restaurant");
         listing.id = null;
         listing.claimedBy = null;
-        return repository.save(listing);
+        return ResponseEntity.ok(repository.save(listing));
     }
-    @org.springframework.web.bind.annotation.PostMapping("/listings/{id}/claim")
-    public org.springframework.http.ResponseEntity<String> claim(
-            @org.springframework.web.bind.annotation.PathVariable Long id,
-            @org.springframework.web.bind.annotation.RequestParam String ngo) {
-        if (repository.claim(id, ngo, java.time.LocalDateTime.now().toString()) == 1) {
-            return org.springframework.http.ResponseEntity.ok("Claimed by " + ngo);
-        }
-        return org.springframework.http.ResponseEntity.status(409).body("Not available");
+
+    @PostMapping("/listings/{id}/claim")
+    public ResponseEntity<String> claim(@PathVariable Long id, HttpSession session) {
+        if (!"NGO".equals(session.getAttribute("role")))
+            return ResponseEntity.status(403).body("Log in as an NGO");
+        String ngo = (String) session.getAttribute("username");
+        if (repository.claim(id, ngo, LocalDateTime.now().toString()) == 1)
+            return ResponseEntity.ok("Claimed by " + ngo);
+        return ResponseEntity.status(409).body("Not available");
     }
 }

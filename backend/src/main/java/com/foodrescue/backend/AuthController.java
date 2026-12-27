@@ -35,12 +35,13 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<String> login(@RequestBody Request r) {
+    public ResponseEntity<String> login(@RequestBody Request r, jakarta.servlet.http.HttpServletRequest http) {
         var account = accounts.findByUsername(r.username());
         if (r.password() != null && account.isPresent()
                 && encoder.matches(r.password(), account.get().passwordHash)) {
-            return ResponseEntity.ok("Logged in as " + account.get().role);
+            var session = http.getSession(); http.changeSessionId(); session.setAttribute("username", account.get().username); session.setAttribute("role", account.get().role); return ResponseEntity.ok("Logged in as " + account.get().role);
         }
         return ResponseEntity.status(401).body("Wrong username or password");
     }
 }
+
