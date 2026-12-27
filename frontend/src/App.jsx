@@ -54,9 +54,11 @@ export default function App() {
       {foods.map(f => (
         <p key={f.id}>
           <b>{f.title}</b> ({f.quantity} plates){' '}
-          {f.claimedBy
+                    {f.claimedBy
             ? <span>Claimed by {f.claimedBy}</span>
-            : <button onClick={() => claim(f.id)}>Claim</button>}
+            : new Date(f.expiresAt) <= new Date()
+              ? <span>Expired</span>
+              : <button onClick={() => claim(f.id)}>Claim</button>}
         </p>
       ))}
     </main>

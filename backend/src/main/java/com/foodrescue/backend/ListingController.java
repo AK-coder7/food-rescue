@@ -29,7 +29,7 @@ public class ListingController {
     public org.springframework.http.ResponseEntity<String> claim(
             @org.springframework.web.bind.annotation.PathVariable Long id,
             @org.springframework.web.bind.annotation.RequestParam String ngo) {
-        if (repository.claim(id, ngo) == 1) {
+        if (repository.claim(id, ngo, java.time.LocalDateTime.now().toString()) == 1) {
             return org.springframework.http.ResponseEntity.ok("Claimed by " + ngo);
         }
         return org.springframework.http.ResponseEntity.status(409).body("Not available");
