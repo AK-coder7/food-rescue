@@ -8,6 +8,9 @@ Restaurants often have surplus food. Food Rescue lets them post it, so NGOs can 
 - Only one NGO can claim each listing
 - Expired food cannot be claimed
 - Automated test with 10 simultaneous claims
+- Register and log in as a restaurant or an NGO
+- Passwords stored as BCrypt hashes
+- Only restaurants can post, and only NGOs can claim
 
 ## Tech stack
 - React (Vite)
@@ -33,7 +36,7 @@ npm run dev
 Open http://localhost:5173
 
 ## Planned
-- Login for restaurants and NGOs
 - Live updates with Node.js
 - Notifications with .NET
 - Docker and Azure deployment
+- Admin verification of restaurants and NGOs
